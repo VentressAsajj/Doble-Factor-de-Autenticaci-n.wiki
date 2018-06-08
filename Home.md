@@ -12,20 +12,19 @@ Editar el fichero /etc/pam.d/sshd e incluir el siguiente contenido al inicio del
 auth [success=1 default=ignore] pam_access.so accessfile=/etc/security/group-2fa.conf
 auth required pam_google_authenticator.so
 
-Editar el fichero /etc/security/group-2fa.conf con el siguiente contenido, que no obliga a utilizar el segundo factor de autenticación desde la red UC3M (por si nos conectamos desde dentro).
-# This file controls which exemptions are made for
-# disabling two factor authentication
-#
-# Users that are member of the usergroup no2fa are
-# exempted of the requirement providing 2FA
-+ : (no2fa) : ALL
-
-# And we also trust the systems from the Subnet 163.117.0.0/16
-# This subnet also contains hosts that are very secure
-+ : ALL : 163.117.0.0/16
-# Keep this line, to enforce non matching entries
-# to enforce 2FA
-- : ALL : ALL
+Editar el fichero /etc/security/group-2fa.conf con el siguiente contenido, que no obliga a utilizar el segundo factor de autenticación desde la red local.
+`# This file controls which exemptions are made for
+ # disabling two factor authentication
+ #
+ # Users that are member of the usergroup no2fa are
+ # exempted of the requirement providing 2FA
+ + : (no2fa) : ALL
+ # And we also trust the systems from the Subnet 163.117.0.0/16
+ # This subnet also contains hosts that are very secure
+ + : ALL : 10.10.0.0/16
+ # Keep this line, to enforce non matching entries
+ # to enforce 2FA
+ - : ALL : ALL`
 
 
 
