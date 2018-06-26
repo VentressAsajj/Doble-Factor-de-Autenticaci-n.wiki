@@ -5,8 +5,8 @@ Para instalarlo se han seguido las indicaciones disponibles en:<p>
 [How to protect ssh with two factor authentication](https://www.digitalocean.com/community/tutorials/how-to-protect-ssh-with-two-factor-authentication)<p>
 [CentOSRHEL 6u5 with Two Factor Authentication Google Authenticator and SELinux](http://blog.angits.net/serendipity/article/310/CentOSRHEL-6u5-with-Two-Factor-Authentication-Google-Authenticator-and-SELinux)
 <p>
-## Instalar los paquetes pertinentes<p>
-**`$ sudo apt-get install libpam-google-authenticator`**
+## Instalación de los paquetes<p>
+$ sudo apt-get install libpam-google-authenticator
 
 Editar el fichero /etc/pam.d/sshd e incluir el siguiente contenido al inicio del fichero
 # google-authenticator
