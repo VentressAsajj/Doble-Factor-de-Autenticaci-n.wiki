@@ -1,11 +1,12 @@
 # Doble factor de autenticación
 El sistema está basado en the HMAC-Based One-time Password (HOTP) algorithm specified in RFC 4226 and the Time-based One-time Password (TOTP) algorithm specified in RFC 6238.
 Lo que principalmente quiere decir, que se basa en una semilla y en la fecha. Por lo que no es necesario el móvil, sino la semilla y un programa que implemente esa RFC.
-Para instalarlo se han seguido las indicaciones disponibles en: https://www.digitalocean.com/community/tutorials/how-to-protect-ssh-with-two-factor-authentication
-http://blog.angits.net/serendipity/article/310/CentOSRHEL-6u5-with-Two-Factor-Authentication-Google-Authenticator-and-SELinux
-
-# Instalar los paquetes pertinentes
-$ sudo apt-get install libpam-google-authenticator
+Para instalarlo se han seguido las indicaciones disponibles en:<p>
+[How to protect ssh with two factor authentication](https://www.digitalocean.com/community/tutorials/how-to-protect-ssh-with-two-factor-authentication)<p>
+[CentOSRHEL 6u5 with Two Factor Authentication Google Authenticator and SELinux](http://blog.angits.net/serendipity/article/310/CentOSRHEL-6u5-with-Two-Factor-Authentication-Google-Authenticator-and-SELinux)
+<p>
+## Instalar los paquetes pertinentes<p>
+**`$ sudo apt-get install libpam-google-authenticator`**
 
 Editar el fichero /etc/pam.d/sshd e incluir el siguiente contenido al inicio del fichero
 # google-authenticator
